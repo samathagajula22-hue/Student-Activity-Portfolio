@@ -1,0 +1,406 @@
+# STUDENT ACTIVITIES PORTFOLIO
+## Software Requirements Specification (SRS) — Draft 1.0
+
+**Department:** Computer Science and Engineering  
+**Institution:** JNTUA College of Engineering, Anantapur  
+**Project:** Student Activities Portfolio  
+**Document Date:** 11 December 2026
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+The Student Activities Portfolio is a web-based application designed to centralize the collection, management, verification, and reporting of extracurricular and co-curricular achievements of students in the CSE department of JNTUA College of Engineering, Anantapur.
+
+The system enables students to submit their achievements with supporting documents, allows designated class teachers to verify individual submissions, and provides administrators with centralized access to verified records and departmental reports.
+
+The primary objective is to simplify achievement management and maintain organized, reliable records for departmental documentation and NBA accreditation requirements.
+
+## 1.2 Scope
+
+The application will initially serve only the CSE department.
+
+The system will support three user roles:
+
+1. Student
+2. Faculty (Class Teacher)
+3. Administrator
+
+Students can submit and manage their achievements. Faculty members verify submissions belonging to their assigned classes. Administrators manage users, class assignments, and departmental records and generate reports.
+
+The application is not intended to function as a social networking platform. Students cannot browse other students' profiles or achievements.
+
+# 2. User Roles and Responsibilities
+
+## 2.1 Student
+
+Students can:
+
+- Register using their unique admission number.
+- Log in using their admission number and password.
+- View their individual profile.
+- Submit achievement details with supporting documents.
+- Upload multiple supporting documents for one achievement.
+- View their submitted achievements and verification status.
+- View rejection reasons provided by faculty.
+- Edit or delete rejected achievements within 30 days of rejection.
+- Receive email notifications when achievements are approved or rejected.
+
+Students cannot:
+
+- Modify their admission number or full name.
+- View other students' profiles or achievements.
+- Modify approved achievements directly.
+- Access faculty or administrator functionalities.
+
+## 2.2 Faculty
+
+Faculty members act as class teachers and are responsible for verifying student achievements.
+
+They can:
+
+- Log in using their assigned credentials.
+- View pending achievement submissions from their assigned class.
+- View achievement details and supporting documents.
+- Approve individual submissions.
+- Reject individual submissions with a mandatory reason.
+- View previously processed submissions belonging to their assigned class.
+
+Faculty members cannot:
+
+- Verify achievements belonging to other classes.
+- Process multiple submissions through a single batch decision.
+
+## 2.3 Administrator
+
+The administrator is responsible for managing the overall application.
+
+The administrator can:
+
+- Manage student accounts and institutional student records.
+- Import student information in bulk.
+- Create and manage faculty accounts.
+- Assign one faculty member as the class teacher for each class.
+- View departmental achievement records.
+- Access verified achievement information.
+- Generate departmental reports.
+
+The administrator cannot:
+
+- Approve or reject achievements.
+- Edit achievement details.
+- Delete achievement records.
+- Modify faculty verification decisions.
+
+# 3. Functional Requirements
+
+## 3.1 Authentication and User Management
+
+**FR-01:** Students shall be able to register using their unique admission number and password.
+
+**FR-02:** Student registration shall be validated against a preloaded list of eligible student admission numbers.
+
+**FR-03:** Each admission number shall be associated with only one student account.
+
+**FR-04:** Students shall log in using their admission number and password.
+
+**FR-05:** Faculty members shall log in using administrator-assigned credentials.
+
+**FR-06:** Administrators shall log in using administrator credentials.
+
+**FR-07:** The system shall enforce role-based access control.
+
+**FR-08:** Authenticated users shall be able to log out securely.
+
+**FR-09:** Passwords shall be stored using secure password hashing.
+
+**FR-10:** Users shall not be permitted to change their assigned roles.
+
+## 3.2 Student Profile Management
+
+**FR-11:** Each student profile shall contain only the following institutional identity information:
+
+- Admission Number
+- Full Name
+
+**FR-12:** Both fields shall be populated from the preloaded institutional student records during registration.
+
+**FR-13:** Admission number and full name shall be non-editable.
+
+**FR-14:** Each student shall have an individual profile and access only to their own achievement records.
+
+The student's class assignment and enrollment date will also be maintained as internal institutional records for authorization and eligibility validation. They are not editable profile fields.
+
+## 3.3 Achievement Submission Management
+
+**FR-15:** Students shall be able to submit achievement details through an online form.
+
+**FR-16:** Each achievement submission shall contain:
+
+| Field | Requirement |
+|---|---|
+| Achievement Title | Mandatory |
+| Category | Mandatory |
+| Event/Competition Name | Mandatory |
+| Organizing Institution | Mandatory |
+| Achievement Date | Mandatory |
+| Description | Mandatory |
+| Supporting Documents | At least one |
+| Submission Date | System-generated |
+| Verification Status | System-managed |
+
+**FR-17:** Students shall be able to upload multiple supporting documents for a single achievement.
+
+**FR-18:** The system shall provide predefined achievement categories:
+
+1. Hackathons
+2. Coding Competitions
+3. Technical Events
+4. Workshops and Seminars
+5. Internships
+6. Certifications
+7. Research and Publications
+8. Sports and Cultural Activities
+9. Other Extracurricular Activities
+
+**FR-19:** Students shall select categories from the predefined list and shall not create new categories.
+
+**FR-20:** Only achievements obtained during the student's enrollment at JNTUA College of Engineering shall be eligible for submission.
+
+**FR-21:** The system shall validate achievement dates against the student's enrollment period.
+
+**FR-22:** Every newly submitted achievement shall initially have Pending status.
+
+**FR-23:** Students shall be able to view their achievement details, uploaded documents, and verification status.
+
+## 3.4 Achievement Verification Management
+
+**FR-24:** Each faculty member shall be assigned exactly one class as its designated class teacher.
+
+**FR-25:** Each class shall have one designated class teacher.
+
+**FR-26:** Faculty members shall access only achievement submissions belonging to their assigned class.
+
+**FR-27:** Pending submissions shall be displayed individually in the faculty verification queue.
+
+**FR-28:** Faculty members shall be able to review achievement details and supporting documents.
+
+**FR-29:** Faculty members shall make a separate verification decision for every submission.
+
+**FR-30:** Faculty members shall be able to approve individual submissions.
+
+**FR-31:** Faculty members shall be able to reject individual submissions.
+
+**FR-32:** A rejection reason shall be mandatory when rejecting an achievement.
+
+**FR-33:** Approved submissions shall receive Approved status.
+
+**FR-34:** Rejected submissions shall receive Rejected status.
+
+**FR-35:** Faculty verification shall not support batch approval or batch rejection.
+
+## 3.5 Rejected Achievement Management
+
+**FR-36:** Students shall be able to edit or delete rejected achievements within 30 calendar days from the rejection date and time.
+
+**FR-37:** The rejection reason shall be visible to the student.
+
+**FR-38:** After a student corrects and resubmits a rejected achievement, its status shall return to Pending.
+
+**FR-39:** Resubmitted achievements shall appear in the assigned class teacher's pending verification queue.
+
+**FR-40:** Approved achievements shall not be directly editable by students.
+
+**FR-41:** Rejected achievement records shall be retained after the correction period expires.
+
+## 3.6 Email Notification Management
+
+**FR-42:** The system shall send an email notification to the student when an achievement is approved.
+
+**FR-43:** The system shall send an email notification to the student when an achievement is rejected.
+
+**FR-44:** Rejection notifications shall contain the achievement title and faculty-provided rejection reason.
+
+**FR-45:** Email notifications shall be triggered after the verification decision is successfully recorded.
+
+**FR-46:** Email delivery failure shall not affect the saved verification decision.
+
+## 3.7 Administrator Management
+
+**FR-47:** Administrators shall be able to manage student and faculty accounts.
+
+**FR-48:** Administrators shall be able to import student institutional records, including:
+
+- Admission Number
+- Full Name
+- Class Assignment
+- Enrollment Date
+
+**FR-49:** Administrators shall be able to create faculty accounts.
+
+**FR-50:** Administrators shall assign one faculty member to each class as its designated class teacher.
+
+**FR-51:** The system shall use student class assignments and faculty-class assignments to enforce verification permissions.
+
+**FR-52:** Administrators shall have read-only access to achievement records and verification decisions.
+
+**FR-53:** Administrators shall not be allowed to modify or delete achievement records or faculty verification decisions.
+
+## 3.8 Report Generation
+
+**FR-54:** The system shall allow administrators to generate departmental achievement reports.
+
+**FR-55:** Reports shall include only approved achievements by default.
+
+**FR-56:** Administrators shall be able to filter reports using:
+
+1. Academic Year
+2. Class/Section
+3. Achievement Category
+4. Individual Student
+
+**FR-57:** The system shall support combinations of the available report filters.
+
+**FR-58:** Reports shall provide organized achievement information suitable for departmental documentation and NBA-related requirements.
+
+# 4. Achievement Verification Status Lifecycle
+
+Each achievement shall follow the following lifecycle:
+
+1. **Pending:** Initial status after submission.
+2. **Approved:** Faculty has verified and accepted the achievement.
+3. **Rejected:** Faculty has rejected the achievement with a mandatory reason.
+
+A rejected achievement can be edited or deleted within 30 days.
+
+When edited and resubmitted, its status returns to Pending.
+
+The system shall maintain the latest verification status and decision information. A separate historical verification audit log is not required.
+
+# 5. Data Visibility and Access Control
+
+| Information | Student | Faculty | Administrator |
+|---|---|---|---|
+| Own profile | Yes | Yes, assigned records only | Yes |
+| Own achievements | Yes | Yes, assigned class | Yes |
+| Other students' achievements | No | Assigned class only | Yes |
+| Pending submissions | Own status only | Assigned class only | View |
+| Approved achievements | Own only | Assigned class | View |
+| Rejected achievements | Own only | Assigned class | View |
+| Supporting documents | Own documents | Assigned class | Authorized access |
+| Departmental reports | No | No | Yes |
+
+Students shall not have access to other students' profiles or achievement records.
+
+Supporting documents shall not be publicly accessible.
+
+# 6. Non-Functional Requirements
+
+## 6.1 Security
+
+**NFR-01:** The system shall implement role-based access control.
+
+**NFR-02:** Passwords shall be securely hashed.
+
+**NFR-03:** Unauthorized users shall not be able to access restricted resources.
+
+**NFR-04:** Students shall access only their own records.
+
+**NFR-05:** Faculty members shall access only records belonging to their assigned classes.
+
+**NFR-06:** Supporting documents shall be stored securely and accessible only to authorized users.
+
+**NFR-07:** Uploaded files shall undergo appropriate file type and size validation.
+
+**NFR-08:** Sensitive application operations shall require authentication and authorization.
+
+## 6.2 Data Integrity
+
+**NFR-09:** Admission numbers shall be unique.
+
+**NFR-10:** Every achievement shall be associated with an existing student.
+
+**NFR-11:** Every verification decision shall be associated with the responsible faculty member.
+
+**NFR-12:** The latest verification status and decision timestamp shall be maintained.
+
+**NFR-13:** The system shall prevent unauthorized modifications to verified records.
+
+## 6.3 Performance
+
+**NFR-14:** Normal dashboard operations should respond within approximately 2–3 seconds under expected departmental load.
+
+**NFR-15:** Report generation should complete within a reasonable time.
+
+**NFR-16:** The application should support simultaneous access by multiple students and faculty members.
+
+## 6.4 Reliability and Availability
+
+**NFR-17:** The system shall preserve successfully submitted records.
+
+**NFR-18:** Email delivery failures shall not affect achievement verification records.
+
+**NFR-19:** Regular database backups shall be maintained.
+
+**NFR-20:** Unexpected application errors shall be handled without exposing sensitive information.
+
+## 6.5 Usability
+
+**NFR-21:** The application shall provide a simple and consistent user interface.
+
+**NFR-22:** Dashboards shall display information relevant to each user's role.
+
+**NFR-23:** Mandatory form fields shall be clearly indicated.
+
+**NFR-24:** Achievement verification statuses shall be clearly distinguishable.
+
+**NFR-25:** The application shall support desktop and mobile browsers.
+
+## 6.6 Maintainability
+
+**NFR-26:** The application shall follow a modular software architecture.
+
+**NFR-27:** Authentication, achievement management, verification, notifications, and reporting shall be logically separated.
+
+**NFR-28:** The codebase shall support future enhancements without requiring major architectural modifications.
+
+# 7. Constraints and Assumptions
+
+1. The initial application scope is restricted to the CSE department of JNTUA College of Engineering, Anantapur.
+2. The institution shall provide the student admission numbers, full names, class assignments, and enrollment dates for initial data loading.
+3. Every class shall have one designated class teacher.
+4. Every faculty member shall be assigned to exactly one class.
+5. Faculty members are exclusively responsible for achievement verification.
+6. Administrators are responsible for user management, class assignments, and departmental reporting.
+7. Students can submit only achievements obtained during their enrollment at the institution.
+8. Email notifications require a configured email delivery service.
+9. Supporting documents must remain private and securely stored.
+
+# 8. Out of Scope
+
+The following features are not part of the initial project scope:
+
+- Social networking or public student profiles.
+- Browsing other students' achievements.
+- Likes, comments, or messaging.
+- Automated achievement verification.
+- Batch approval or rejection.
+- Verification by administrators.
+- Editing approved achievements.
+- Separate verification audit history.
+- Integration with external institutional management systems.
+
+# 9. Expected Outcome
+
+The Student Activities Portfolio will provide a centralized platform for managing student achievements within the CSE department.
+
+It will reduce manual record collection, establish a structured faculty verification process, maintain organized departmental achievement records, and simplify the generation of reports required for departmental activities and NBA-related documentation.
+
+---
+
+**Document Status:** Requirements Draft 1.0  
+**Preparation Date:** 11 December 2026  
+**Project:** Student Activities Portfolio  
+**Department:** Computer Science and Engineering, JNTUA College of Engineering, Anantapur
